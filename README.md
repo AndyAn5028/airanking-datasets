@@ -8,6 +8,8 @@
 
 多数 AI 榜单数的是 token、评测分数或人类偏好。这里换了一个坐标轴：把公开可查的调用量，按各家公布的挂牌单价折成美元，按周给基础模型和 AI 应用分别排名。回答的问题从「谁更强」变成「**钱实际流向了哪里**」。
 
+**两种取数方式**：本仓库提供静态数据快照（离线可读），同时收录 airanking.cc 的实时只读 API 端点说明与同源代码快照（`api/v1/`）。详见 [API.md](API.md)。
+
 ---
 
 ## 这个仓库有什么
@@ -18,10 +20,18 @@
 | `data/or_daily.json` | OpenRouter 官方通道的逐日 token 序列 | 用于计算误差带，不进运用值 |
 | `data/valuation_daily.json` | AI 公司估值按日序列 | 上市/未上市/并购三口径 |
 | `data/news.json` | 站点资讯索引 | 可选参考 |
+| `api/v1/*.json` | 10 个只读 API 端点的同源快照（模型榜三视图、Agents 榜三窗口、Spaces、Mobile、index、meta） | 与线上 API 同源 |
+| `API.md` | API 端点、响应结构、字段契约、更新承诺、许可署名 | 调用 API 必读 |
 | `METHODOLOGY.md` | 口径说明：运用值定义、64K 封顶、误差带、家族合并、版本机制 | 复现必备 |
 | `DATA_DICTIONARY.md` | 字段级数据字典 | 每个字段的含义与类型 |
 
-**注意**：本仓库是**每日重建的快照**，不是实时接口。数据日与采集时刻见 `data/site_data.json` 的 `meta` 字段。实时只读 API 见 https://airanking.cc/api/ 。
+**注意**：本仓库是**每日重建的快照**，不是实时接口。数据日与采集时刻见 `data/site_data.json` 的 `meta` 字段。要拿最新数据，调线上只读 API：
+
+```bash
+curl -s https://airanking.cc/api/v1/models.json | jq '.as_of.data_day, .items[0]'
+```
+
+无需密钥、无配额，普通 HTTPS GET。端点清单与字段契约见 [API.md](API.md)。
 
 ---
 
@@ -30,7 +40,8 @@
 不需要装任何依赖，也不需要 API key，直接用标准库读 JSON：
 
 ```bash
-python examples/quickstart.py
+python examples/quickstart.py      # 读本地 data/ 快照
+python examples/api_fetch.py       # 优先调线上 API，失败自动回退 api/v1/ 快照
 ```
 
 输出示例：
@@ -61,6 +72,8 @@ for m in d["views"]["global"][:10]:
 ---
 
 ## 数据从哪来
+
+本仓库的 `api/v1/` 与线上 `https://airanking.cc/api/v1/` 同源；`data/` 是站点内部构建产物。两者的底层来源一致：
 
 | 来源 | 用途 | 许可 / 署名 |
 |---|---|---|
