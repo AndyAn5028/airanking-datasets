@@ -1,32 +1,32 @@
-# 数据许可：CC BY 4.0
+# Data licence: CC BY 4.0
 
-`data/` 目录下的所有数据文件以 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 授权。
+All data files under `data/` are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
-许可全文：https://creativecommons.org/licenses/by/4.0/
+Full licence text: https://creativecommons.org/licenses/by/4.0/
 
-## 你可以做什么
+## What you may do
 
-- 复制、分发、展示数据
-- 基于数据做二次分析、报道、研究、可视化
-- 商用，只要保留署名
+- Copy, distribute and display the data
+- Do secondary analysis, reporting, research and visualisation based on it
+- Use it commercially, as long as attribution is kept
 
-## 你必须做的事
+## What you must do
 
-1. **署名**：说明数据来源、数据日、并提供来源链接。
-2. **标注许可**：注明数据按 CC BY 4.0 授权。
-3. **说明改动**：如果你修改了数据，注明改了什么。
+1. **Attribute**: state the data source, the data day, and provide a source link.
+2. **Mark the licence**: note that the data is under CC BY 4.0.
+3. **Indicate changes**: if you modified the data, say what you changed.
 
-## 建议署名格式
+## Suggested attribution
 
-> 数据来源：AI Ranking (airanking.cc)，数据日 2026-12-07，按 CC BY 4.0 授权。
-> 底层调用量数据来自 OpenRouter (openrouter.ai/rankings)，as of 2026-12-08T21:16:23.081Z。
+> Source: AI Ranking (airanking.cc), data day 2026-12-07, licensed under CC BY 4.0.
+> Underlying call-volume data from OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.
 
-## 上游数据源的署名要求
+## Upstream source attribution
 
-本数据包含来自 **OpenRouter** 的调用量数据，其许可要求 CC BY 4.0 署名。每次引用请保留 `site_data.json` 中 `meta.or_cite` 字段的原文——该字段随快照更新，是权威署名文本。
+This data includes call-volume data from **OpenRouter**, licensed under CC BY 4.0 with attribution required. Preserve the verbatim text of the `meta.or_cite` field in `site_data.json` on every citation — that field updates with each snapshot and is the authoritative attribution text.
 
-Artificial Analysis 的能力指数为第三方基准数据，引用时请同时标注 Artificial Analysis 来源。
+Artificial Analysis capability indices are third-party benchmark data; when citing them, also credit Artificial Analysis.
 
-## 免责声明
+## Disclaimer
 
-本数据是按公开挂牌价与抽样调用量折算的**估计量**，不是厂商实收，也不代表全行业规模。只适合横向相对比较，不构成投资建议。
+This data is an **estimate converted at published list prices from sampled call volumes** — not actual vendor revenue, nor the size of the whole industry. It is only suitable for relative cross-sectional comparison and is not investment advice.

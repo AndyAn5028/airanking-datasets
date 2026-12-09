@@ -1,82 +1,82 @@
-# 方法论：airanking.cc 怎么把「用量」算成「钱」
+# Methodology: how airanking.cc turns "usage" into "money"
 
-> 本文档说明数据的计算口径。复现任何一个数字所需的定义都在这里。
-> 口径版本与 spec hash 见 `data/site_data.json` 的 `meta.methodology` / `meta.spec_hash` 字段。表述红线：所有金额是挂牌价折算的**估计量**，不是厂商实收，也不代表全行业。
-
----
-
-## 1. 一句话
-
-**周运用值 = 请求数 × 每百万 token 价格 × 平均 token 数**，按各家公开的挂牌单价折算成美元，按周给基础模型和 AI 应用分别排名。
-
-它的意义在于换了个坐标轴：评测分回答「谁更强」，token 数回答「规模多大」，运用值回答「**市场每周为这些模型付了多少钱**」。
+> This document defines how the data is computed. Every definition needed to reproduce a figure is here.
+> The methodology version and spec hash are in `data/site_data.json` → `meta.methodology` / `meta.spec_hash`. Red line: all dollar figures are **estimates converted at list prices** — not actual vendor revenue, and not the size of the whole industry.
 
 ---
 
-## 2. 运用值的定义
+## 1. In one sentence
 
-唯一计算入口 `eff_val()`。关键细节：
+**Weekly Adoption Value = requests × price per million tokens × average tokens per request**, converted to USD at each provider's published list price, ranking base models and AI applications separately by week.
 
-- **单次输入超过 64K token 的部分按 10% 折算**，对应等量缓存读取折扣。
-- 参数 `REQ_IN_CAP = 64000`、`CACHE_READ_MULT = 0.10` 写进口径元数据，并进入 spec hash。
-- 不收紧这个上限，因为它对应真实的计价结构。
-- `hasPrice = false` 的模型不参与金额计算，只保留请求量。
+Its point is a change of axis: benchmark scores answer "which is stronger", token counts answer "how big is the scale", and Adoption Value answers "**how much the market pays for these models each week**".
 
 ---
 
-## 3. 综合分 = 运用值 ± 动态误差带（最核心的设计）
+## 2. Definition of Adoption Value
 
-运用值不是点估计。每个模型带一个专属误差带 `score_lo / score_hi`：
+The single computation entry point is `eff_val()`. Key details:
 
-- **误差率来源**：从 **35 个数据日的逐日 token 历史**做周窗口滚动回测——用一周前的 7 日合计预测本周，取最近 14 期的中位相对误差，截断在 **1.5%–40%**。
-- 历史不足时，用日度稳健波动 σ×0.772 折算；再不足，按同榜中位数放大。
-- **调价兜底**：回测隐含「挂牌价不变」。一旦模型被调价，误差率改按实测调价幅度兜底，**可突破 40% 上限**——调价是可核实的确定量，不是统计波动。用 `price_changed` 标记。
-- 误差字段 `score_err / score_rate / score_lo / score_hi` 全部公开，逐行标注 `score_error_basis`（回测 / 波动 / 中位数 / 调价）。
-- **排序用下界**：按综合分排名时用 `score_lo`（金额 − 误差），这是保守做法。
-- **红线**：逐日历史只用来算误差，**不进运用值**。
+- **The portion of a single input above 64K tokens is counted at 10%**, matching an equivalent cached-read discount.
+- The parameters `REQ_IN_CAP = 64000` and `CACHE_READ_MULT = 0.10` are written into the methodology metadata and into the spec hash.
+- This cap is not tightened, because it corresponds to a real pricing structure.
+- Models with `hasPrice = false` do not enter the dollar computation; only their request counts are kept.
 
 ---
 
-## 4. 家族合并
+## 3. Composite score = Adoption Value ± dynamic error band (the core design)
 
-同一模型的不同版本（名字带日期戳）按基名合并成一个家族：
+Adoption Value is not a point estimate. Every model carries its own error band `score_lo / score_hi`:
 
-- `val / tok / req / tin` 求和，代表行取族内金额最大者。
-- 避免同一模型被拆成多行稀释排名。
-- 合并发生在全部自检之后，不干扰数据校验。
-
----
-
-## 5. 多视图、多窗口、三个榜
-
-- **模型榜**：中国 / 全球 / 美国三个视图，候选池 593 条，每视图取前 50。预览版（Preview）回主榜同台排序，不单独隔离。
-- **应用榜**：日 / 周 / 月三个窗口各 110 条。
-- **Agent 综合分** = 锚（运用值）75 + 增长 12 + 分发 6 + 口碑 5 + 变现 2，只用有数据的项重新归一，**不补中位数**（口碑与变现无数据源时直接剔除）。
-- **估值榜**：区分上市公司市值、未上市融资估值、并购/要约三种口径，不混算。
-- **能力指数**：智能 / 编码 / 智能体 50/30/20 加权，无评测覆盖则为 `null`。与运用值互补，经常不一致——这正是值得讨论的地方。
+- **Error-rate source**: a rolling weekly-window backtest over **35 data days of daily token history** — use last week's 7-day total to predict this week, take the median relative error of the most recent 14 periods, clipped to **1.5%–40%**.
+- When history is short, use a robust daily volatility σ × 0.772; shorter still, scale by the board's median.
+- **Price-change fallback**: the backtest assumes "list price unchanged". Once a model's price changes, the error rate falls back to the measured price change, **which may exceed the 40% cap** — a price change is a verifiable quantity, not statistical noise. Flagged with `price_changed`.
+- All error fields `score_err / score_rate / score_lo / score_hi` are public, with `score_error_basis` labelled per row (backtest / volatility / median / price change).
+- **Ranking uses the lower bound**: composite ranking uses `score_lo` (value − error), a conservative choice.
+- **Red line**: daily history is used only to compute error, **never to enter Adoption Value**.
 
 ---
 
-## 6. 双时间刻度，不互推
+## 4. Family merging
 
-- `data_day`（源站 UTC 自然日）与 `collected_at`（采集时刻）始终成对给出，是两个独立刻度。
-- 北京 08:00 前采集 → 数据日 = 北京日 − 2；之后 → − 1。
-- 明确拒绝从其中一个推导另一个，避免把「数据日」误读成实时。
+Different versions of the same model (names with date stamps) are merged into one family by base name:
 
----
-
-## 7. 可复现的版本机制
-
-- 口径变更只通过 `methodology.version` 与 `spec_hash` 体现。
-- `spec_hash` 是决定口径的数值与字段集合的自动指纹。
-- 字段只增不删、已有字段含义不变。
-- 每次重建全量重算、整体发布，不流式增量；失败的场次不写线上，线上永不回退到离线或缓存数据。
+- `val / tok / req / tin` are summed; the representative row is the family's largest by value.
+- Prevents one model being split across rows and diluting its rank.
+- Merging happens after all self-checks, so it does not interfere with validation.
 
 ---
 
-## 8. 已知边界
+## 5. Multi-view, multi-window, three boards
 
-1. 运用值基于公开调用量抽样，不是厂商实收，也不代表全行业规模。
-2. 只适合横向相对比较，不构成投资建议。
-3. 用估算金额 × 52 周去套公司市值会得到「几百倍」这种荒谬数字——问题在分子天生小于真实营收，两者不是一回事。
-4. 自托管、端侧本地推理、私有部署的用量不在覆盖范围内——本数据反映的是经 API 交付的那部分。
+- **Model board**: three views — China / global / US, candidate pool 593, top 50 per view. Preview models are ranked in the main board, not isolated.
+- **App board**: three windows — day / week / month, 110 entries each.
+- **Agent composite score** = anchor (Adoption Value) 75 + growth 12 + distribution 6 + reputation 5 + monetisation 2, renormalised over only the terms with data — **no median imputation** (reputation and monetisation are dropped when no source exists).
+- **Valuation board**: distinguishes listed market cap, private funding valuation, and M&A/tender offer — never mixed.
+- **Capability index**: intelligence / coding / agentic weighted 50/30/20; `null` when no benchmark covers the model. Complementary to Adoption Value and often inconsistent with it — which is exactly what makes it worth discussing.
+
+---
+
+## 6. Two time clocks, never derived from each other
+
+- `data_day` (source site's UTC calendar day) and `collected_at` (collection moment) are always given together, as two independent clocks.
+- Collected before 08:00 Beijing → data day = Beijing day − 2; after → − 1.
+- Deriving one from the other is explicitly rejected, to avoid misreading "data day" as real time.
+
+---
+
+## 7. Reproducible versioning
+
+- Methodology changes are expressed only through `methodology.version` and `spec_hash`.
+- `spec_hash` is an automatic fingerprint of the values and field set that determine the methodology.
+- Fields are added, never removed; existing field meanings do not change.
+- Every rebuild recomputes everything and publishes atomically — no streaming incremental updates; failed runs are never published, and the live site never rolls back to offline or cached data.
+
+---
+
+## 8. Known boundaries
+
+1. Adoption Value is based on sampled public call volumes — not actual vendor revenue, nor the size of the whole industry.
+2. Only suitable for relative cross-sectional comparison; not investment advice.
+3. Multiplying the estimated value by 52 weeks to infer a company's market cap yields absurd "hundreds of times" figures — the numerator is inherently smaller than real revenue; the two are not the same thing.
+4. Self-hosted, on-device local inference, and private deployments are out of scope — this data reflects the portion delivered via API.

@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""最小示例：不需要任何依赖，只读 site_data.json。
+"""Minimal example: no dependencies, reads site_data.json only.
 
-运行：
+Run:
     python examples/quickstart.py
 """
 import json
 import os
 
-# 兼容从仓库根目录或 examples/ 目录运行
+# Works whether run from the repo root or from examples/
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data", "site_data.json")
 
 
-def wan(x):
-    """把美元数转成「万美元」字符串。"""
-    return f"${x / 1e4:,.1f}万" if isinstance(x, (int, float)) else "—"
+def usd(x):
+    """Format a USD amount as e.g. $17.1M."""
+    if not isinstance(x, (int, float)):
+        return "—"
+    return f"${x / 1e6:,.1f}M" if x >= 1e6 else f"${x / 1e3:,.1f}K"
 
 
 def main():
@@ -22,27 +24,28 @@ def main():
         d = json.load(f)
 
     meta = d["meta"]
-    print(f"数据日: {meta.get('anchor_date')}  |  采集: {meta.get('updated')}")
+    print(f"Data day: {meta.get('anchor_date')}  |  Collected: {meta.get('updated')}")
     if meta.get("or_cite"):
-        print(f"署名: {meta['or_cite']}")
+        print(f"Attribution: {meta['or_cite']}")
     print()
 
-    print("== 全球模型榜 Top 10（按综合分下界排序）==")
+    print("== Global model board, Top 10 (sorted by composite lower bound) ==")
     for m in d["views"]["global"][:10]:
-        print(f"{m['rank']:>2}. {m['name']:<26} {wan(m['val']):>12}/周  "
-              f"{m['req'] / 1e8:>5.2f}亿次  误差±{m.get('score_rate', 0) * 100:.1f}%")
+        print(f"{m['rank']:>2}. {m['name']:<26} {usd(m['val']):>9}/week  "
+              f"{m['req'] / 1e6:>6.1f}M req  err +/-{m.get('score_rate') or 0:.1f}%")
     print()
 
-    print("== 周应用榜 Top 10 ==")
+    print("== Weekly app board, Top 10 ==")
     for a in d["apps"]["week"][:10]:
-        print(f"{a['rank']:>2}. {a['title']:<26} {wan(a['val']):>12}/周  "
-              f"{a['req'] / 1e8:>5.2f}亿次")
+        print(f"{a['rank']:>2}. {a['title']:<26} {usd(a['val']):>9}/week  "
+              f"{a['req'] / 1e6:>6.1f}M req")
     print()
 
     s = d["strip"]
-    print(f"全榜合计: {wan(s['total_val'])}/周, 总请求 {s['total_req'] / 1e8:.1f} 亿次, "
-          f"中国份额 {s['cn_share']}%")
-    print("\n注意：以上为挂牌价折算的估计量，非厂商实收，不构成投资建议。")
+    print(f"Board total: {usd(s['total_val'])}/week, {s['total_req'] / 1e8:.2f}B requests, "
+          f"China share {s['cn_share']}%")
+    print("\nNote: figures are estimates converted at list prices, not actual vendor revenue; "
+          "not investment advice.")
 
 
 if __name__ == "__main__":

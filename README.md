@@ -1,64 +1,63 @@
 # AI Ranking Datasets
 
-> 把「大家在用哪些 AI」换算成「每周花了多少钱」，并公开整个换算过程。
-> 这是 [airanking.cc](https://airanking.cc) 的**只读数据与方法论**开源仓库（A 方案）。
+> Turning "which AI people actually use" into "how much they spend per week" — and publishing the entire conversion method.
+> This is the **read-only data & methodology** open-source repository (Plan A) of [airanking.cc](https://airanking.cc).
 
 [![Data license: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA_LICENSE.md)
 [![Code license: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Data day](https://img.shields.io/badge/Data%20day-2026--12--07-orange.svg)](data/site_data.json)
+[![API](https://img.shields.io/badge/API-v1%20read--only-brightgreen.svg)](API.md)
 
-多数 AI 榜单数的是 token、评测分数或人类偏好。这里换了一个坐标轴：把公开可查的调用量，按各家公布的挂牌单价折成美元，按周给基础模型和 AI 应用分别排名。回答的问题从「谁更强」变成「**钱实际流向了哪里**」。
+Most AI leaderboards count tokens, benchmark scores, or human preferences. This one changes the axis: it takes publicly observable call volumes, converts them to US dollars at each provider's published list price, and ranks base models and AI applications by the week. The question shifts from "which is strongest" to "**where the money actually flows**."
 
-**两种取数方式**：本仓库提供静态数据快照（离线可读），同时收录 airanking.cc 的实时只读 API 端点说明与同源代码快照（`api/v1/`）。详见 [API.md](API.md)。
+**Two ways in**: this repo ships static data snapshots (readable offline), plus the definition and byte-identical snapshots of airanking.cc's live read-only API (`api/v1/`). See [API.md](API.md).
 
 ---
 
-## 这个仓库有什么
+## What's in this repo
 
-| 文件 | 内容 | 说明 |
+| File | Contents | Notes |
 |---|---|---|
-| `data/site_data.json` | 主快照：模型榜（全球/美国/中国三视图）、应用榜（日/周/月）、Hugging Face Spaces、移动端分组 | 核心数据，约 450 KB |
-| `data/or_daily.json` | OpenRouter 官方通道的逐日 token 序列 | 用于计算误差带，不进运用值 |
-| `data/valuation_daily.json` | AI 公司估值按日序列 | 上市/未上市/并购三口径 |
-| `data/news.json` | 站点资讯索引 | 可选参考 |
-| `api/v1/*.json` | 10 个只读 API 端点的同源快照（模型榜三视图、Agents 榜三窗口、Spaces、Mobile、index、meta） | 与线上 API 同源 |
-| `API.md` | API 端点、响应结构、字段契约、更新承诺、许可署名 | 调用 API 必读 |
-| `METHODOLOGY.md` | 口径说明：运用值定义、64K 封顶、误差带、家族合并、版本机制 | 复现必备 |
-| `DATA_DICTIONARY.md` | 字段级数据字典 | 每个字段的含义与类型 |
+| `data/site_data.json` | Main snapshot: model boards (global/US/CN), app boards (day/week/month), Hugging Face Spaces, mobile groups | Core data, ~450 KB |
+| `data/or_daily.json` | Daily token series from OpenRouter's official channel | Used for error bands only, not Adoption Value |
+| `data/valuation_daily.json` | Daily AI-company valuation series | Public / private / M&A three ways |
+| `data/news.json` | Site news index | Optional reference |
+| `api/v1/*.json` | Snapshots of 10 read-only API endpoints (models ×3 views, agents ×3 windows, Spaces, Mobile, index, meta) | Byte-identical to the live API |
+| `API.md` | Endpoints, response structure, field contract, update commitment, licence & attribution | Read before calling the API |
+| `METHODOLOGY.md` | How Adoption Value is computed: 64K cap, error bands, family merging, versioning | Required to reproduce a number |
+| `DATA_DICTIONARY.md` | Field-level dictionary | Meaning and type of every field |
 
-**注意**：本仓库是**每日重建的快照**，不是实时接口。数据日与采集时刻见 `data/site_data.json` 的 `meta` 字段。要拿最新数据，调线上只读 API：
+**Note**: this repo is a **rebuilt snapshot**, not a live endpoint. The data day and collection time are in the `meta` field of `data/site_data.json`. For the latest data, call the live read-only API:
 
 ```bash
 curl -s https://airanking.cc/api/v1/models.json | jq '.as_of.data_day, .items[0]'
 ```
 
-无需密钥、无配额，普通 HTTPS GET。端点清单与字段契约见 [API.md](API.md)。
+No key, no quota — a plain HTTPS GET. Endpoint list and field contract are in [API.md](API.md).
 
 ---
 
-## 快速开始
+## Quick start
 
-不需要装任何依赖，也不需要 API key，直接用标准库读 JSON：
+No dependencies, no API key — just the Python standard library:
 
 ```bash
-python examples/quickstart.py      # 读本地 data/ 快照
-python examples/api_fetch.py       # 优先调线上 API，失败自动回退 api/v1/ 快照
+python examples/quickstart.py      # read the local data/ snapshot
+python examples/api_fetch.py       # try the live API, fall back to the api/v1/ snapshot
 ```
 
-输出示例：
+Example output:
 
 ```
-数据日: 2026-12-07  |  采集: 2026-12-09 05:16 +0800
-口径版本: 2026.11.23  |  spec: sha256:...
+Data day: 2026-12-07  |  Collected: 2026-12-09 05:16 +0800
+Methodology: 2026.11.23  |  spec: sha256:...
 
-== 全球模型榜 Top 5（按综合分下界排序）==
- 1. Claude Opus 5.5        $1710.6万/周   5893万次
+== Global model board, Top 5 ==
+ 1. Claude Opus 5.5        $22.9M/week   76.7M req  err +/-16.9%
  2. ...
-
-== 周应用榜 Top 5 ==
- 1. ...
 ```
 
-也可以自己动手：
+Or write your own:
 
 ```python
 import json
@@ -67,46 +66,46 @@ for m in d["views"]["global"][:10]:
     print(m["rank"], m["name"], m["val"], m["req"])
 ```
 
-字段含义见 [DATA_DICTIONARY.md](DATA_DICTIONARY.md)，口径细节见 [METHODOLOGY.md](METHODOLOGY.md)。
+Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md); methodology details in [METHODOLOGY.md](METHODOLOGY.md).
 
 ---
 
-## 数据从哪来
+## Where the data comes from
 
-本仓库的 `api/v1/` 与线上 `https://airanking.cc/api/v1/` 同源；`data/` 是站点内部构建产物。两者的底层来源一致：
+`api/v1/` here is byte-identical to `https://airanking.cc/api/v1/`; `data/` is the site's internal build artifact. Both share the same underlying sources:
 
-| 来源 | 用途 | 许可 / 署名 |
+| Source | Used for | Licence / attribution |
 |---|---|---|
-| [OpenRouter](https://openrouter.ai/rankings) rankings / Data API | 模型调用量与逐日 token | **CC BY 4.0**，须保留署名（见下方） |
-| [Artificial Analysis](https://artificialanalysis.ai) | 能力指数（智能/编码/智能体） | 第三方基准，标注来源；本快照该列可能为空 |
-| Apple App Store / Google Play 公开榜 | 应用榜部分信号 | 公开数据 |
-| [Hugging Face Spaces](https://huggingface.co/spaces) | 开源项目人气 | 公开数据 |
-| 本站自建估算 | 运用值、误差带、综合分 | 本站口径，见 METHODOLOGY.md |
+| [OpenRouter](https://openrouter.ai/rankings) rankings / Data API | Model call volumes and daily tokens | **CC BY 4.0**, attribution required (see below) |
+| [Artificial Analysis](https://artificialanalysis.ai) | Capability indices (intelligence / coding / agentic) | Third-party benchmark, source noted; the column may be empty in a snapshot |
+| Apple App Store / Google Play public charts | App-board signals | Public data |
+| [Hugging Face Spaces](https://huggingface.co/spaces) | Open-source project popularity | Public data |
+| Site's own estimates | Adoption Value, error bands, composite score | Site methodology, see METHODOLOGY.md |
 
-**OpenRouter 署名（原文）**：
+**OpenRouter attribution (verbatim)**:
 
 > Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.
 
-署名随快照更新，以 `data/site_data.json` 中 `meta.or_cite` 字段为准。
+Attribution updates with each snapshot; the authoritative text is the `meta.or_cite` field of `data/site_data.json`.
 
 ---
 
-## 边界声明
+## Boundaries
 
-- 运用值是**按挂牌价折算的估计量**，基于公开调用量抽样，**不是厂商实收**，也不代表全行业规模。
-- 只适合**横向相对比较**，不构成投资建议。
-- 误差带是回测估计，不是精度保证；逐日历史只用于算误差，不进运用值。
-- `data_day`（源站自然日）与 `collected_at`（采集时刻）是两个独立刻度，不可互相推导。
-
----
-
-## 许可
-
-- **代码 / 文档**：[MIT](LICENSE)
-- **数据**：[CC BY 4.0](DATA_LICENSE.md) —— 使用时请保留 OpenRouter 署名、数据日与来源链接。
+- Adoption Value is an **estimate converted at list prices** from sampled call volumes — **not actual vendor revenue**, nor the size of the whole industry.
+- Only suitable for **relative cross-sectional comparison**; not investment advice.
+- Error bands are backtest estimates, not a precision guarantee; raw daily history is used only to compute error, not Adoption Value.
+- `data_day` (source site's calendar day) and `collected_at` (collection moment) are two independent clocks — neither can be derived from the other.
 
 ---
 
-## 如何贡献
+## Licence
 
-发现数字算错、字段含义写反、口径有歧义，欢迎开 issue 或提 PR。数据纠错请注明数据日与复算过程。
+- **Code / docs**: [MIT](LICENSE)
+- **Data**: [CC BY 4.0](DATA_LICENSE.md) — keep the OpenRouter attribution, data day and source link when reusing.
+
+---
+
+## Contributing
+
+Found a wrong figure, a mislabeled field, or an ambiguous method? Open an issue or send a PR. For data corrections, include the data day and your recomputation.
