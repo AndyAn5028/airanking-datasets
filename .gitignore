@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 凭据（本仓库用不到，但显式排除以防误入）
+*_creds.json
+_cf_creds.json
+.dev.vars
+*.key
+*.pem
+*.log
+
+# 工作区噪音
+_tmp*/
+_bak*/
+
+# 本机终端入口（含本机绝对路径，不公开）
+*.bat
