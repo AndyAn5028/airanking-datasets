@@ -10,16 +10,16 @@
   },
   "methodology": {
     "version": "2026.11.23",
-    "spec_hash": "sha256:87442775ec27fe32",
+    "spec_hash": "sha256:e877b7f2940aceb6",
     "doc": "https://airanking.cc/#doc"
   },
   "as_of": {
-    "data_day": "2026-12-07",
-    "collected_at": "2026-12-09T05:16:00+08:00",
-    "collected_at_local": "2026-12-09 05:16 +0800",
-    "generated_at": "2026-12-09T05:38:41+08:00",
+    "data_day": "2026-12-09",
+    "collected_at": "2026-12-10T18:55:00+08:00",
+    "collected_at_local": "2026-12-10 18:55 +0800",
+    "generated_at": "2026-12-10T19:32:09+08:00",
     "history_days": 6,
-    "snapshot_days": 73,
+    "snapshot_days": 75,
     "note_zh": "data_day 是源站按 UTC 记的自然日，与 collected_at 是两个独立刻度，不可互推。",
     "note_en": "data_day is the upstream's UTC calendar day; it is a separate scale from collected_at and cannot be derived from it."
   },
@@ -31,7 +31,7 @@
       "18:00"
     ],
     "schedule_timezone": "Asia/Shanghai",
-    "next_expected_rebuild": "2026-12-09T06:00:00+08:00",
+    "next_expected_rebuild": "2026-12-11T06:00:00+08:00",
     "docs": "https://airanking.cc/api/#update"
   },
   "license": {
@@ -47,11 +47,11 @@
       "note_en": "The composite metrics and rankings here are derivative works built on the upstream public data."
     },
     "attribution": {
-      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.",
+      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.",
       "republish_required_text": "Licensed under CC BY 4.0.",
-      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-07",
-      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-07.",
-      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-07."
+      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-09",
+      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-09.",
+      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-09."
     },
     "restrictions_zh": [
       "署名必须保留，不得移除或隐去来源与数据日。",
@@ -85,17 +85,17 @@
         "key": "cn",
         "label": "中国（含港澳台）",
         "count": 20,
-        "total": 28
+        "total": 29
       },
       {
         "key": "us",
         "label": "美国",
-        "count": 6,
-        "total": 6
+        "count": 8,
+        "total": 8
       }
     ],
-    "mobile_regions_ok": 35,
-    "mobile_regions_total": 35
+    "mobile_regions_ok": 36,
+    "mobile_regions_total": 36
   },
   "endpoints": [
     {
@@ -166,7 +166,7 @@
       "url": "https://airanking.cc/api/v1/mobile.json",
       "zh": "移动端热度榜（两组并列）",
       "en": "Mobile app heat board (two groups side by side)",
-      "items": 26
+      "items": 28
     }
   ],
   "fields_doc": "/api/v1/meta.json#fields"

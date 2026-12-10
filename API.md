@@ -2,7 +2,7 @@
 
 > airanking.cc offers a set of read-only JSON endpoints with **no key, no quota and no SLA**. The output is the same data that backs the ranking pages.
 > Scope is limited to **verifying, analysing and visualising** this site's derived results — it is not the upstream OpenRouter official Data API, and must not be repackaged as a competing free API.
-> Live entry: https://airanking.cc/api/ ｜ This repo's `api/v1/` holds a **snapshot copy** of the same endpoints (data day 2026-12-07).
+> Live entry: https://airanking.cc/api/ ｜ This repo's `api/v1/` holds a **snapshot copy** of the same endpoints (data day 2026-12-09).
 
 ---
 
@@ -94,8 +94,8 @@ The authoritative machine-readable copy is under `fields` in `/api/v1/meta.json`
 The upstream OpenRouter rankings are CC BY 4.0, and this API's derived results are CC BY 4.0 as well. Attribution is mandatory, verbatim:
 
 ```
-Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.
-AI Ranking (https://airanking.cc), data day 2026-12-07
+Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.
+AI Ranking (https://airanking.cc), data day 2026-12-09
 ```
 
 If you redistribute the **data itself** (rather than quoting a figure), add one line per the upstream docs:
@@ -110,4 +110,4 @@ You **may not** republish the derived data returned here, or the upstream raw da
 
 ## Limitations
 
-`api/v1/` in this repo is a **snapshot of one data day (2026-12-07)**, not a live interface. Call the live endpoints for the latest data. The snapshot is byte-identical to the live source; verify by comparing `as_of.data_day` and `methodology.spec_hash`.
+`api/v1/` in this repo is a **snapshot of one data day (2026-12-09)**, not a live interface. Call the live endpoints for the latest data. The snapshot is byte-identical to the live source; verify by comparing `as_of.data_day` and `methodology.spec_hash`.

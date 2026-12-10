@@ -5,7 +5,7 @@
 
 [![Data license: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA_LICENSE.md)
 [![Code license: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
-[![Data day](https://img.shields.io/badge/Data%20day-2026--12--07-orange.svg)](data/site_data.json)
+[![Data day](https://img.shields.io/badge/Data%20day-2026--12--09-orange.svg)](data/site_data.json)
 [![API](https://img.shields.io/badge/API-v1%20read--only-brightgreen.svg)](API.md)
 
 Most AI leaderboards count tokens, benchmark scores, or human preferences. This one changes the axis: it takes publicly observable call volumes, converts them to US dollars at each provider's published list price, and ranks base models and AI applications by the week. The question shifts from "which is strongest" to "**where the money actually flows**."
@@ -49,12 +49,15 @@ python examples/api_fetch.py       # try the live API, fall back to the api/v1/ 
 Example output:
 
 ```
-Data day: 2026-12-07  |  Collected: 2026-12-09 05:16 +0800
+Data day: 2026-12-09  |  Collected: 2026-12-10 18:55 +0800
 Methodology: 2026.11.23  |  spec: sha256:...
 
 == Global model board, Top 5 ==
- 1. Claude Opus 5.5        $22.9M/week   76.7M req  err +/-16.9%
- 2. ...
+ 1. Claude Opus 5.5               $25.2M/week    84.8M req  err +/-17.3%
+ 2. Deepseek V4.1 Flash           $10.6M/week  1715.7M req  err +/-27.5%
+ 3. Gemini 4 Neon                  $7.1M/week    31.1M req  err +/-40.0%
+ 4. Claude Sonnet 5.5              $6.6M/week    65.9M req  err +/-9.7%
+ 5. GPT 6.2 Sol                    $5.8M/week    49.1M req  err +/-40.0%
 ```
 
 Or write your own:
@@ -84,7 +87,7 @@ Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md); methodology deta
 
 **OpenRouter attribution (verbatim)**:
 
-> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.
+> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.
 
 Attribution updates with each snapshot; the authoritative text is the `meta.or_cite` field of `data/site_data.json`.
 

@@ -10,7 +10,7 @@
   },
   "methodology": {
     "version": "2026.11.23",
-    "spec_hash": "sha256:87442775ec27fe32",
+    "spec_hash": "sha256:e877b7f2940aceb6",
     "doc": "https://airanking.cc/#doc",
     "change_rule_zh": "口径语义版本只在实际变更口径时递增；spec_hash 是决定口径的数值与字段集合的自动指纹。若 spec_hash 变化而 version 未变，应视为口径已变更。",
     "change_rule_en": "The semantic version is bumped only on a real methodology change; spec_hash is an automatic fingerprint of the numbers and field set that define the methodology. If spec_hash changes while version does not, treat the methodology as changed.",
@@ -32,11 +32,11 @@
         "pc_cap": 1.0,
         "src": "or_daily.json (OpenRouter rankings-daily, daily total_tokens, CC BY 4.0) + pricing diff vs previous snapshot",
         "n_days": 35,
-        "n_hist": 37,
-        "n_sigma": 21,
+        "n_hist": 36,
+        "n_sigma": 22,
         "n_pooled": 142,
-        "pooled_median_pct": 12.87,
-        "cov_gap_pct": 4.37
+        "pooled_median_pct": 14.41,
+        "cov_gap_pct": 4.69
       },
       "score_weights_app": {
         "anchor": 75,
@@ -65,7 +65,7 @@
         "us": 200,
         "cn": 152
       },
-      "candidate_pool": 599,
+      "candidate_pool": 598,
       "views": [
         "cn",
         "global",
@@ -177,8 +177,8 @@
         ]
       }
     },
-    "composition_zh": "综合分（模型，2026-11-22 起）= 用量金额（token 用量 × 挂牌价，美元/周）± 动态误差。误差率由历史数据测算：取 OpenRouter rankings-daily 逐日 total_tokens（35 个数据日），按模型族合并后做周窗口滚动回测 —— 用一周前的 7 日用量合计预测本周，取最近 14 期中位相对误差，并截断在 1.5%~40.0%；历史不足 7 周时用日度稳健波动 σ×0.772 折算，再不足按同榜中位数放大（分档见 score_error_basis）。候选池 37 行走周回测 / 21 行走波动折算 / 142 行走同榜中位数。⚠ 该回测隐含「挂牌价不变」；若模型在上一份快照之后被调价，误差率改按实测调价幅度兜底（9 行，见 price_changed），此时可超出上述上限 —— 调价是可核实的确定量，不是统计波动。（应用）综合分：锚 75% / 增长 12% / 分发 6% / 口碑 5% / 变现 2%。能力指数内部权重（智能 / 编码 / 智能体）：0.5 / 0.3 / 0.2。",
-    "composition_en": "Composite score (models, since 2026-11-22) = usage amount (tokens x list price, USD/week) +/- a dynamic error band. The error rate is measured from historical data: OpenRouter rankings-daily daily total_tokens (35 data days), aggregated per model family and backtested with a weekly rolling window (the 7-day total from one week ago predicts the current week); the median relative error over the last 14 periods is clamped to 1.5%-40.0%. With less than 7 weeks of history we scale the daily robust volatility (sigma x 0.772); with even less we inflate the cohort median (see score_error_basis). In the candidate pool: 37 rows backtested / 21 sigma-scaled / 142 cohort-median. Note: that backtest assumes unchanged list prices; when a model was repriced since the previous snapshot the measured price move floors the error rate instead (9 rows, see price_changed) and may exceed the cap above. Sorting on this column uses the lower bound (amount - error). (Apps) score: anchor 75% / growth 12% / distribution 6% / reputation 5% / monetization 2%. Capability Index sub-weights (intelligence / coding / agentic): 0.5 / 0.3 / 0.2.",
+    "composition_zh": "综合分（模型，2026-11-22 起）= 用量金额（token 用量 × 挂牌价，美元/周）± 动态误差。误差率由历史数据测算：取 OpenRouter rankings-daily 逐日 total_tokens（35 个数据日），按模型族合并后做周窗口滚动回测 —— 用一周前的 7 日用量合计预测本周，取最近 14 期中位相对误差，并截断在 1.5%~40.0%；历史不足 7 周时用日度稳健波动 σ×0.772 折算，再不足按同榜中位数放大（分档见 score_error_basis）。候选池 36 行走周回测 / 22 行走波动折算 / 142 行走同榜中位数。⚠ 该回测隐含「挂牌价不变」；若模型在上一份快照之后被调价，误差率改按实测调价幅度兜底（8 行，见 price_changed），此时可超出上述上限 —— 调价是可核实的确定量，不是统计波动。（应用）综合分：锚 75% / 增长 12% / 分发 6% / 口碑 5% / 变现 2%。能力指数内部权重（智能 / 编码 / 智能体）：0.5 / 0.3 / 0.2。",
+    "composition_en": "Composite score (models, since 2026-11-22) = usage amount (tokens x list price, USD/week) +/- a dynamic error band. The error rate is measured from historical data: OpenRouter rankings-daily daily total_tokens (35 data days), aggregated per model family and backtested with a weekly rolling window (the 7-day total from one week ago predicts the current week); the median relative error over the last 14 periods is clamped to 1.5%-40.0%. With less than 7 weeks of history we scale the daily robust volatility (sigma x 0.772); with even less we inflate the cohort median (see score_error_basis). In the candidate pool: 36 rows backtested / 22 sigma-scaled / 142 cohort-median. Note: that backtest assumes unchanged list prices; when a model was repriced since the previous snapshot the measured price move floors the error rate instead (8 rows, see price_changed) and may exceed the cap above. Sorting on this column uses the lower bound (amount - error). (Apps) score: anchor 75% / growth 12% / distribution 6% / reputation 5% / monetization 2%. Capability Index sub-weights (intelligence / coding / agentic): 0.5 / 0.3 / 0.2.",
     "not_exposed": [
       {
         "zh": "源站环比 change —— 站点口径明确不在任何界面展示",
@@ -199,18 +199,18 @@
     ]
   },
   "as_of": {
-    "data_day": "2026-12-07",
-    "collected_at": "2026-12-09T05:16:00+08:00",
-    "collected_at_local": "2026-12-09 05:16 +0800",
-    "generated_at": "2026-12-09T05:38:41+08:00",
+    "data_day": "2026-12-09",
+    "collected_at": "2026-12-10T18:55:00+08:00",
+    "collected_at_local": "2026-12-10 18:55 +0800",
+    "generated_at": "2026-12-10T19:32:09+08:00",
     "history_days": 6,
-    "snapshot_days": 73,
+    "snapshot_days": 75,
     "note_zh": "data_day 是源站按 UTC 记的自然日，与 collected_at 是两个独立刻度，不可互推。",
     "note_en": "data_day is the upstream's UTC calendar day; it is a separate scale from collected_at and cannot be derived from it."
   },
   "update": {
-    "model_zh": "定时全量重建（非流式增量），每次重建整体重算并重新发布。站内资讯流随北京 08:00 / 18:00 两次重建一并刷新，但**不在本接口内**（接口不发第三方新闻）。",
-    "model_en": "Scheduled full rebuild (not a streaming delta); each rebuild recomputes and republishes everything. The site's news stream refreshes together with the two daily rebuilds at 08:00 and 18:00 Beijing time, and is **not part of this API** (third-party news is not exposed).",
+    "model_zh": "定时全量重建（非流式增量），每次重建整体重算并重新发布。站内资讯流随北京 06:00 / 18:00 两次重建一并刷新（08:00 是数据日切换刻度，不是重建时刻），但**不在本接口内**（接口不发第三方新闻）。",
+    "model_en": "Scheduled full rebuild (not a streaming delta); each rebuild recomputes and republishes everything. The site's news stream refreshes together with the two daily rebuilds at 06:00 and 18:00 Beijing time (08:00 is the data-day boundary, not a rebuild time), and is **not part of this API** (third-party news is not exposed).",
     "cadence_hours": 12,
     "rebuilds_per_day": 2,
     "schedule_local": [
@@ -218,8 +218,8 @@
       "18:00"
     ],
     "schedule_timezone": "Asia/Shanghai",
-    "last_scheduled_rebuild": "2026-12-08T18:00:00+08:00",
-    "next_expected_rebuild": "2026-12-09T06:00:00+08:00",
+    "last_scheduled_rebuild": "2026-12-10T18:00:00+08:00",
+    "next_expected_rebuild": "2026-12-11T06:00:00+08:00",
     "freshness_zh": "数据日 = 源站 UTC 自然日。北京 08:00（UTC 00:00）前采集 → 数据日 = 北京日 − 2；08:00 后 → 北京日 − 1。因此数据日通常滞后采集时刻 1–2 天。",
     "freshness_en": "Data day is the upstream's UTC calendar day. Collected before 08:00 Beijing (UTC 00:00) -> data day = Beijing date - 2; after 08:00 -> Beijing date - 1. So the data day typically lags the collection moment by 1-2 days.",
     "guarantees_zh": [
@@ -266,11 +266,11 @@
       "note_en": "The composite metrics and rankings here are derivative works built on the upstream public data."
     },
     "attribution": {
-      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z.",
+      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.",
       "republish_required_text": "Licensed under CC BY 4.0.",
-      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-07",
-      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-07.",
-      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-08T21:16:23.081Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-07."
+      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-09",
+      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-09.",
+      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-09."
     },
     "restrictions_zh": [
       "署名必须保留，不得移除或隐去来源与数据日。",
@@ -674,16 +674,16 @@
         "key": "cn",
         "label": "中国（含港澳台）",
         "count": 20,
-        "total": 28
+        "total": 29
       },
       {
         "key": "us",
         "label": "美国",
-        "count": 6,
-        "total": 6
+        "count": 8,
+        "total": 8
       }
     ],
-    "mobile_regions_ok": 35,
-    "mobile_regions_total": 35
+    "mobile_regions_ok": 36,
+    "mobile_regions_total": 36
   }
 }
