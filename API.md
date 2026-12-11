@@ -94,7 +94,7 @@ The authoritative machine-readable copy is under `fields` in `/api/v1/meta.json`
 The upstream OpenRouter rankings are CC BY 4.0, and this API's derived results are CC BY 4.0 as well. Attribution is mandatory, verbatim:
 
 ```
-Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.
+Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T23:28:45.965Z.
 AI Ranking (https://airanking.cc), data day 2026-12-09
 ```
 

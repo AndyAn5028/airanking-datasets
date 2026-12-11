@@ -12,6 +12,8 @@ Most AI leaderboards count tokens, benchmark scores, or human preferences. This 
 
 **Two ways in**: this repo ships static data snapshots (readable offline), plus the definition and byte-identical snapshots of airanking.cc's live read-only API (`api/v1/`). See [API.md](API.md).
 
+**Data insights**: [INSIGHTS.md](INSIGHTS.md) derives three findings about AI agents directly from these snapshots — value concentrating in CLI coding agents (91% of the app board), input-side pricing as the driver of agent economics, and the capability-label gap that blocks model-level attribution. Every figure is reproducible with `python examples/agent_insights.py`.
+
 ---
 
 ## What's in this repo
@@ -26,6 +28,7 @@ Most AI leaderboards count tokens, benchmark scores, or human preferences. This 
 | `API.md` | Endpoints, response structure, field contract, update commitment, licence & attribution | Read before calling the API |
 | `METHODOLOGY.md` | How Adoption Value is computed: 64K cap, error bands, family merging, versioning | Required to reproduce a number |
 | `DATA_DICTIONARY.md` | Field-level dictionary | Meaning and type of every field |
+| `INSIGHTS.md` | Three data-derived findings on AI agents | Reproducible with `examples/agent_insights.py` |
 
 **Note**: this repo is a **rebuilt snapshot**, not a live endpoint. The data day and collection time are in the `meta` field of `data/site_data.json`. For the latest data, call the live read-only API:
 
@@ -44,12 +47,13 @@ No dependencies, no API key — just the Python standard library:
 ```bash
 python examples/quickstart.py      # read the local data/ snapshot
 python examples/api_fetch.py       # try the live API, fall back to the api/v1/ snapshot
+python examples/agent_insights.py  # reproduce the three agent findings in INSIGHTS.md
 ```
 
 Example output:
 
 ```
-Data day: 2026-12-09  |  Collected: 2026-12-10 18:55 +0800
+Data day: 2026-12-09  |  Collected: 2026-12-11 07:28 +0800
 Methodology: 2026.11.23  |  spec: sha256:...
 
 == Global model board, Top 5 ==
@@ -87,7 +91,7 @@ Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md); methodology deta
 
 **OpenRouter attribution (verbatim)**:
 
-> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T10:55:51.575Z.
+> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-10T23:28:45.965Z.
 
 Attribution updates with each snapshot; the authoritative text is the `meta.or_cite` field of `data/site_data.json`.
 
