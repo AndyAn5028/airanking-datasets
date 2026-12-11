@@ -14,8 +14,8 @@ Adoption Value and 2.4% of total requests** in this snapshot.
 
 ## 1. Agents are not one segment of the app board — they are its value center, and the center is tightening
 
-Grouping the 110 apps into 7 agent categories (cli / personal / coding / creative /
-enterprise / agent-platform / rpa) versus the rest:
+Grouping the 110 apps into agent categories (cli / personal / coding / creative /
+enterprise / agent-platform / rpa, assigned by primary category) versus the rest:
 
 | Data day | Agent share of app-board value |
 |---|---|
