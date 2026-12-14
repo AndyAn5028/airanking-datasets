@@ -88,8 +88,11 @@ def main():
         missing = sum(1 for m in models if m.get(field) is None)
         print("  %-8s null for %d/%d models" % (field, missing, len(models)))
 
-    print("\nReproduce note: app subset is 7.1% of value / 2.4% of requests — "
-          "do not extrapolate to the whole board. See INSIGHTS.md Boundaries.")
+    subset_val = sum(a.get("val", 0) for a in apps) / strip["total_val"] * 100
+    subset_req = sum(a.get("req", 0) for a in apps) / strip["total_req"] * 100
+    print("\nReproduce note: app subset is %.1f%% of value / %.1f%% of requests — "
+          "do not extrapolate to the whole board. See INSIGHTS.md Boundaries." % (
+              subset_val, subset_req))
 
 
 if __name__ == "__main__":
