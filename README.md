@@ -5,7 +5,7 @@
 
 [![Data license: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA_LICENSE.md)
 [![Code license: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
-[![Data day](https://img.shields.io/badge/Data%20day-2026--12--12-orange.svg)](data/site_data.json)
+[![Data day](https://img.shields.io/badge/Data%20day-2026--12--13-orange.svg)](data/site_data.json)
 [![API](https://img.shields.io/badge/API-v1%20read--only-brightgreen.svg)](API.md)
 
 Most AI leaderboards count tokens, benchmark scores, or human preferences. This one changes the axis: it takes publicly observable call volumes, converts them to US dollars at each provider's published list price, and ranks base models and AI applications by the week. The question shifts from "which is strongest" to "**where the money actually flows**."
@@ -53,15 +53,15 @@ python examples/agent_insights.py  # reproduce the three agent findings in INSIG
 Example output:
 
 ```
-Data day: 2026-12-12  |  Collected: 2026-12-14 07:11 +0800
+Data day: 2026-12-13  |  Collected: 2026-12-15 06:01 +0800
 Methodology: 2026.11.23  |  spec: sha256:...
 
 == Global model board, Top 5 ==
- 1. Claude Opus 5.5               $28.1M/week    95.2M req  err +/-26.2%
- 2. Deepseek V4.1 Flash           $13.2M/week  1847.8M req  err +/-63.9%
- 3. Claude Fable 5.2               $8.8M/week    13.9M req  err +/-28.1%
- 4. Gemini 4 Neon                  $8.0M/week    35.8M req  err +/-37.5%
- 5. Claude Sonnet 5.5              $6.9M/week    67.6M req  err +/-8.0%
+ 1. Claude Opus 5.5               $27.8M/week    94.4M req  err +/-26.2%
+ 2. Claude Fable 5.2               $9.0M/week    14.3M req  err +/-31.1%
+ 3. Gemini 4 Neon                  $7.9M/week    35.5M req  err +/-35.8%
+ 4. Claude Sonnet 5.5              $7.0M/week    67.5M req  err +/-7.7%
+ 5. GPT 6.2 Sol                    $5.5M/week    52.4M req  err +/-36.1%
 ```
 
 Or write your own:
@@ -91,7 +91,7 @@ Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md); methodology deta
 
 **OpenRouter attribution (verbatim)**:
 
-> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-13T23:12:06.244Z.
+> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z.
 
 Attribution updates with each snapshot; the authoritative text is the `meta.or_cite` field of `data/site_data.json`.
 

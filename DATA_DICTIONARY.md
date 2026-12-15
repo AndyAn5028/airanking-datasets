@@ -21,8 +21,8 @@
 
 | Field | Meaning |
 |---|---|
-| `updated` | Collection time with timezone (e.g. `2026-12-14 07:11 +0800`) |
-| `anchor_date` | Data day (source site's UTC calendar day, e.g. `2026-12-12`) |
+| `updated` | Collection time with timezone (e.g. `2026-12-15 06:01 +0800`) |
+| `anchor_date` | Data day (source site's UTC calendar day, e.g. `2026-12-13`) |
 | `model_count` / `app_count` | Number of models / apps |
 | `or_cite` | OpenRouter attribution text (verbatim, must be preserved when citing) |
 | `or_as_of` | Official OpenRouter channel `as_of` timestamp |
