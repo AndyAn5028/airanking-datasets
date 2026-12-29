@@ -2,7 +2,7 @@
 
 > airanking.cc offers a set of read-only JSON endpoints with **no key, no quota and no SLA**. The output is the same data that backs the ranking pages.
 > Scope is limited to **verifying, analysing and visualising** this site's derived results — it is not the upstream OpenRouter official Data API, and must not be repackaged as a competing free API.
-> Live entry: https://airanking.cc/api/ ｜ This repo's `api/v1/` holds a **snapshot copy** of the same endpoints (data day 2026-12-13).
+> Live entry: https://airanking.cc/api/ ｜ This repo's `api/v1/` holds a **snapshot copy** of the same endpoints (data day 2026-12-28).
 
 ---
 
@@ -94,8 +94,8 @@ The authoritative machine-readable copy is under `fields` in `/api/v1/meta.json`
 The upstream OpenRouter rankings are CC BY 4.0, and this API's derived results are CC BY 4.0 as well. Attribution is mandatory, verbatim:
 
 ```
-Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z.
-AI Ranking (https://airanking.cc), data day 2026-12-13
+Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z.
+AI Ranking (https://airanking.cc), data day 2026-12-28
 ```
 
 If you redistribute the **data itself** (rather than quoting a figure), add one line per the upstream docs:

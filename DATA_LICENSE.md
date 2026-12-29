@@ -18,8 +18,8 @@ Full licence text: https://creativecommons.org/licenses/by/4.0/
 
 ## Suggested attribution
 
-> Source: AI Ranking (airanking.cc), data day 2026-12-13, licensed under CC BY 4.0.
-> Underlying call-volume data from OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z.
+> Source: AI Ranking (airanking.cc), data day 2026-12-28, licensed under CC BY 4.0.
+> Underlying call-volume data from OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z.
 
 ## Upstream source attribution
 

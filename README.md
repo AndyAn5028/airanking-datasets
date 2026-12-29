@@ -5,14 +5,15 @@
 
 [![Data license: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue.svg)](DATA_LICENSE.md)
 [![Code license: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
-[![Data day](https://img.shields.io/badge/Data%20day-2026--12--13-orange.svg)](data/site_data.json)
+[![Data day](https://img.shields.io/badge/Data%20day-2026--12--28-orange.svg)](data/site_data.json)
 [![API](https://img.shields.io/badge/API-v1%20read--only-brightgreen.svg)](API.md)
+[![Cite: CITATION.cff](https://img.shields.io/badge/Cite-CITATION.cff-lightgrey.svg)](CITATION.cff)
 
 Most AI leaderboards count tokens, benchmark scores, or human preferences. This one changes the axis: it takes publicly observable call volumes, converts them to US dollars at each provider's published list price, and ranks base models and AI applications by the week. The question shifts from "which is strongest" to "**where the money actually flows**."
 
 **Two ways in**: this repo ships static data snapshots (readable offline), plus the definition and byte-identical snapshots of airanking.cc's live read-only API (`api/v1/`). See [API.md](API.md).
 
-**Data insights**: [INSIGHTS.md](INSIGHTS.md) derives three findings about AI agents directly from these snapshots — value concentrating in CLI coding agents (91% of the app board), input-side pricing as the driver of agent economics, and the capability-label gap that blocks model-level attribution. Every figure is reproducible with `python examples/agent_insights.py`.
+**Data insights**: [INSIGHTS.md](INSIGHTS.md) derives three findings about AI agents directly from these snapshots — value concentrating in CLI coding agents (94% of the app board), input-side pricing as the driver of agent economics, and the capability-label gap that blocks model-level attribution. Every figure is reproducible with `python examples/agent_insights.py`.
 
 ---
 
@@ -53,15 +54,15 @@ python examples/agent_insights.py  # reproduce the three agent findings in INSIG
 Example output:
 
 ```
-Data day: 2026-12-13  |  Collected: 2026-12-15 06:01 +0800
-Methodology: 2026.11.23  |  spec: sha256:...
+Data day: 2026-12-28  |  Collected: 2026-12-29 18:01 +0800
+Methodology: 2026.12.18  |  spec: sha256:64c84f86a9549bc6
 
 == Global model board, Top 5 ==
- 1. Claude Opus 5.5               $27.8M/week    94.4M req  err +/-26.2%
- 2. Claude Fable 5.2               $9.0M/week    14.3M req  err +/-31.1%
- 3. Gemini 4 Neon                  $7.9M/week    35.5M req  err +/-35.8%
- 4. Claude Sonnet 5.5              $7.0M/week    67.5M req  err +/-7.7%
- 5. GPT 6.2 Sol                    $5.5M/week    52.4M req  err +/-36.1%
+ 1. Claude Opus 5.5               $13.4M/week    47.5M req  err +/-33.0%
+ 2. GPT 6.3 Astra                  $9.2M/week    17.5M req  err +/-12.5%
+ 3. Deepseek V4.1 Flash            $7.5M/week  2875.2M req  err +/-30.0%
+ 4. Claude Fable 5.2               $5.4M/week     9.5M req  err +/-40.0%
+ 5. Gemini 4 Neon                  $5.4M/week    23.5M req  err +/-5.5%
 ```
 
 Or write your own:
@@ -91,7 +92,7 @@ Field meanings are in [DATA_DICTIONARY.md](DATA_DICTIONARY.md); methodology deta
 
 **OpenRouter attribution (verbatim)**:
 
-> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z.
+> Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z.
 
 Attribution updates with each snapshot; the authoritative text is the `meta.or_cite` field of `data/site_data.json`.
 
@@ -103,6 +104,35 @@ Attribution updates with each snapshot; the authoritative text is the `meta.or_c
 - Only suitable for **relative cross-sectional comparison**; not investment advice.
 - Error bands are backtest estimates, not a precision guarantee; raw daily history is used only to compute error, not Adoption Value.
 - `data_day` (source site's calendar day) and `collected_at` (collection moment) are two independent clocks — neither can be derived from the other.
+
+---
+
+## Citing this dataset
+
+Citation metadata lives in [CITATION.cff](CITATION.cff) — GitHub's **Cite this repository** button reads it — and the site's [press & citation kit](https://airanking.cc/press/) has the same formats for the live boards.
+
+**In running text**
+
+> Source: AI Ranking (airanking.cc), dataset snapshot for data day 2026-12-28, licensed under CC BY 4.0.
+
+**BibTeX**
+
+```bibtex
+@misc{airanking_datasets_2026,
+  title        = {AI Ranking Datasets: weekly AI adoption value for AI models and agents},
+  author       = {{AI Ranking}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/AndyAn5028/airanking-datasets}},
+  note         = {Data day 2026-12-28; CC BY 4.0 (code MIT); live boards: https://airanking.cc/}
+}
+```
+
+**Attribution line (required when reusing the data, verbatim)**
+
+```
+Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z.
+AI Ranking (https://airanking.cc), data day 2026-12-28
+```
 
 ---
 

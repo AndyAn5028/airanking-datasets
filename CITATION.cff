@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these data, figures or API snapshots, cite this dataset as below."
+type: dataset
+title: "AI Ranking Datasets: weekly AI adoption value for AI models and agents"
+abstract: >-
+  Open snapshots of airanking.cc's Adoption Value boards: weekly estimates of AI model
+  and application usage, converted from publicly observable call volumes at each
+  provider's published list price. Ships methodology (METHODOLOGY.md), field dictionary
+  (DATA_DICTIONARY.md), reproducible examples and byte-identical copies of the read-only
+  API v1 responses. Adoption Value is an estimate, not vendor revenue or market size.
+authors:
+  - name: "AI Ranking (airanking.cc)"
+    website: "https://airanking.cc/"
+repository-code: "https://github.com/AndyAn5028/airanking-datasets"
+url: "https://airanking.cc/"
+license: CC-BY-4.0
+version: "2026-12-28"
+date-released: "2026-12-28"
+keywords:
+  - AI models
+  - AI agents
+  - token usage
+  - adoption value
+  - LLM economics
+  - OpenRouter
+  - dataset
+preferred-citation:
+  type: dataset
+  title: "AI Ranking Datasets: weekly AI adoption value for AI models and agents"
+  authors:
+    - name: "AI Ranking (airanking.cc)"
+      website: "https://airanking.cc/"
+  year: 2026
+  version: "2026-12-28"
+  publisher:
+    name: "GitHub"
+  url: "https://github.com/AndyAn5028/airanking-datasets"
+  license: CC-BY-4.0
+  notes: "Data day 2026-12-28. Data CC BY 4.0; code MIT. Live boards and API: https://airanking.cc/"

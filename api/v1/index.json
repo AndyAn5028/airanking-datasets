@@ -9,17 +9,17 @@
     "notes_en": "Read-only verification endpoint, no key required. Data endpoints are compact JSON; metadata endpoints (index/meta) are indented. For verification and analysis of this site's derived rankings only; not a replacement for the upstream official Data API and not for re-serving as a competing free API."
   },
   "methodology": {
-    "version": "2026.11.23",
-    "spec_hash": "sha256:f18e14a4ad385024",
+    "version": "2026.12.18",
+    "spec_hash": "sha256:64c84f86a9549bc6",
     "doc": "https://airanking.cc/#doc"
   },
   "as_of": {
-    "data_day": "2026-12-13",
-    "collected_at": "2026-12-15T06:01:00+08:00",
-    "collected_at_local": "2026-12-15 06:01 +0800",
-    "generated_at": "2026-12-15T06:41:11+08:00",
+    "data_day": "2026-12-28",
+    "collected_at": "2026-12-29T18:01:00+08:00",
+    "collected_at_local": "2026-12-29 18:01 +0800",
+    "generated_at": "2026-12-29T18:18:32+08:00",
     "history_days": 6,
-    "snapshot_days": 79,
+    "snapshot_days": 94,
     "note_zh": "data_day 是源站按 UTC 记的自然日，与 collected_at 是两个独立刻度，不可互推。",
     "note_en": "data_day is the upstream's UTC calendar day; it is a separate scale from collected_at and cannot be derived from it."
   },
@@ -31,7 +31,7 @@
       "18:00"
     ],
     "schedule_timezone": "Asia/Shanghai",
-    "next_expected_rebuild": "2026-12-15T18:00:00+08:00",
+    "next_expected_rebuild": "2026-12-30T06:00:00+08:00",
     "docs": "https://airanking.cc/api/#update"
   },
   "license": {
@@ -47,11 +47,11 @@
       "note_en": "The composite metrics and rankings here are derivative works built on the upstream public data."
     },
     "attribution": {
-      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z.",
+      "upstream_required_text": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z.",
       "republish_required_text": "Licensed under CC BY 4.0.",
-      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-13",
-      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-13.",
-      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-14T22:01:31.424Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-13."
+      "ours_required_text": "AI Ranking (https://airanking.cc), data day 2026-12-28",
+      "example": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-28.",
+      "example_republish": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-29T10:02:10.255Z. Licensed under CC BY 4.0. Ranking: AI Ranking (https://airanking.cc), data day 2026-12-28."
     },
     "restrictions_zh": [
       "署名必须保留，不得移除或隐去来源与数据日。",
@@ -85,7 +85,7 @@
         "key": "cn",
         "label": "中国（含港澳台）",
         "count": 20,
-        "total": 34
+        "total": 32
       },
       {
         "key": "us",
